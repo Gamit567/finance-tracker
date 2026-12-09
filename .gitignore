@@ -18,7 +18,7 @@ dist/
 downloads/
 eggs/
 .eggs/
-lib/
+lib/a
 lib64/
 parts/
 sdist/
@@ -586,3 +586,5 @@ FodyWeavers.xsd
 # Additional files built by Visual Studio
 
 # End of https://www.toptal.com/developers/gitignore/api/visualstudiocode,visualstudio,python
+*.db
+.streamlit/secrets.toml
