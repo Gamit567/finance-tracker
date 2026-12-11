@@ -1,5 +1,8 @@
 import sqlite3
 
+
+###old sqlite3 database no longer in use
+
 def creating():
   try:
     conn = sqlite3.connect('mydatabase.db')
