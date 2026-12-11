@@ -8,6 +8,7 @@ load_dotenv()
 
 
 def create():
+    ## function to create the table
     try:
         conn = psycopg2.connect(host="localhost",dbname="Finance",user="postgres",password=os.getenv("db_pass"))
         cur = conn.cursor()
@@ -34,6 +35,7 @@ def create():
 
 
 def delete():
+    # function to delete table, if table changes need to be made
     try:
         conn = psycopg2.connect(host="localhost",dbname="Finance",user="postgres",password=os.getenv("db_pass"))
         cur = conn.cursor()
@@ -47,6 +49,27 @@ def delete():
         conn.close()
     except psycopg2.Error as e:
         print(e)
+
+
+def sign_up(name,surname,age,username,password):
+    # entering the signup information into the database
+    try:
+        conn = psycopg2.connect(host="localhost",dbname="Finance",user="postgres",password=os.getenv("db_pass"))
+        cur = conn.cursor()
+        try:
+            cur.execute("""INSERT INTO users (name, surname, username, password_hash, age) VALUES (%s, %s, %s, %s, %s)""",
+                (name, surname, username, password, int(age)),
+            )
+            conn.commit()
+            print("SUCCESSFULLY CREATED ACCOUNT")
+        except psycopg2.Error as e:
+            print(e)
+            
+        cur.close()
+        conn.close()
+    except psycopg2.Error as e:
+        print(e)
+
 if __name__ =="__main__":
     # connects to my loca postgre
     ## creates the table of users
