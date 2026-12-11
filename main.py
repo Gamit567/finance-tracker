@@ -1,7 +1,7 @@
 import streamlit as st
 
 
-def login_function(username,password):
+def login_function():
     pass
 
 
